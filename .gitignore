@@ -1,11 +1,26 @@
+# GAIT Repository .gitignore
+
 # OS Files
 .DS_Store
 Thumbs.db
 
-# Editor
+# Editor directories
+.vscode/
+.idea/
 *.swp
 *.swo
 *~
 
-# This project doesn't need much in .gitignore
-# since it's about NOT using .gitignore :)
+# Test repos
+test/
+testing/
+example-repo/
+
+# Local notes
+notes.md
+TODO.md
+*.local
+
+# Backup files
+*.backup
+*.bak

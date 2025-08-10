@@ -1,6 +1,6 @@
 #!/usr/bin/env fish
 # ═══════════════════════════════════════════════════════════════════════════════════════
-# Git AI Workflow - The No-Gitignore Development Pattern
+# GAIT - Git's AI-Integrated Transparency
 # ═══════════════════════════════════════════════════════════════════════════════════════
 # 
 # A radical git workflow for AI-assisted development:
@@ -18,18 +18,18 @@
 #
 # SETUP:
 # 1. Source this file in your config.fish:
-#    source ~/.config/fish/git-ai-workflow.fish
+#    source ~/.config/fish/gait.fish
 # 
 # 2. Initialize in your repo:
-#    git-ai-init
+#    gait-init
 #
 # 3. Work in dev, merge to main:
-#    git-merge-clean
+#    gait-merge
 #
 # ═══════════════════════════════════════════════════════════════════════════════════════
 
 # Configuration: Patterns to exclude from main branch
-set -g GIT_AI_EXCLUDE_PATTERNS \
+set -g GAIT_EXCLUDE_PATTERNS \
     "local-dev/" \
     "local_dev/" \
     "*.local" \
@@ -90,23 +90,24 @@ set -g NORMAL (set_color normal)
 # CORE FUNCTIONS
 # ═══════════════════════════════════════════════════════════════════════════════════════
 
-function git-merge-clean --description "Merge dev to main, excluding sensitive files"
+function gait-merge --description "GAIT: Merge dev to main, excluding sensitive files"
     echo "$BOLD$BLUE╔═══════════════════════════════════════════════════════════════╗$NORMAL"
-    echo "$BOLD$BLUE║                    GIT AI CLEAN MERGE                        ║$NORMAL"
+    echo "$BOLD$BLUE║                       GAIT MERGE                             ║$NORMAL"
+    echo "$BOLD$BLUE║              Git's AI-Integrated Transparency                ║$NORMAL"
     echo "$BOLD$BLUE╚═══════════════════════════════════════════════════════════════╝$NORMAL"
     echo ""
     
     # Load custom patterns if file exists
     set -l custom_patterns
-    if test -f .git-ai-exclude
-        set custom_patterns (cat .git-ai-exclude | grep -v '^#' | grep -v '^[[:space:]]*$')
+    if test -f .gait-exclude
+        set custom_patterns (cat .gait-exclude | grep -v '^#' | grep -v '^[[:space:]]*$')
         if test -n "$custom_patterns"
             echo "$CYAN📋 Loaded "(count $custom_patterns)" custom exclude patterns$NORMAL"
         end
     end
     
     # Combine default and custom patterns
-    set -l all_patterns $GIT_AI_EXCLUDE_PATTERNS $custom_patterns
+    set -l all_patterns $GAIT_EXCLUDE_PATTERNS $custom_patterns
     
     # Safety check: uncommitted changes
     if not git diff-index --quiet HEAD 2>/dev/null
@@ -133,7 +134,7 @@ function git-merge-clean --description "Merge dev to main, excluding sensitive f
         echo "$RED❌ No 'main' branch found.$NORMAL"
         echo ""
         echo "   Create it with: $CYAN""git checkout -b main$NORMAL"
-        echo "   Or run: $CYAN""git-ai-init$NORMAL"
+        echo "   Or run: $CYAN""gait-init$NORMAL"
         return 1
     end
     
@@ -141,7 +142,7 @@ function git-merge-clean --description "Merge dev to main, excluding sensitive f
     set -l return_branch $current_branch
     set -l merge_start_time (date +%s)
     
-    echo "$CYAN🔄 Starting clean merge process...$NORMAL"
+    echo "$CYAN🔄 Starting GAIT merge process...$NORMAL"
     echo ""
     
     # Switch to main
@@ -160,7 +161,7 @@ function git-merge-clean --description "Merge dev to main, excluding sensitive f
     
     # Reset excluded files
     echo ""
-    echo "$YELLOW🚫 Excluding sensitive files...$NORMAL"
+    echo "$YELLOW🚫 GAIT filtering sensitive files...$NORMAL"
     set -l excluded_count 0
     set -l excluded_files
     
@@ -186,14 +187,14 @@ function git-merge-clean --description "Merge dev to main, excluding sensitive f
     
     # Show statistics
     echo ""
-    echo "$BOLD$CYAN📊 Merge Statistics:$NORMAL"
+    echo "$BOLD$CYAN📊 GAIT Merge Statistics:$NORMAL"
     echo "   • Total files from dev: $total_staged"
     echo "   • Files excluded: $RED$excluded_count$NORMAL"
     echo "   • Files to commit: $GREEN$final_staged$NORMAL"
     
     # Check for suspicious files
     echo ""
-    echo "$YELLOW🔍 Security scan...$NORMAL"
+    echo "$YELLOW🔍 GAIT security scan...$NORMAL"
     set -l suspicious (git diff --cached --name-only | grep -E "(password|token|secret|key|api|credential|auth)" -i)
     
     if test -n "$suspicious"
@@ -237,7 +238,7 @@ function git-merge-clean --description "Merge dev to main, excluding sensitive f
     
     # Next steps
     echo ""
-    echo "$GREEN✅ Ready to commit to main$NORMAL"
+    echo "$GREEN✅ GAIT merge ready$NORMAL"
     echo ""
     echo "$BOLD""Next steps:$NORMAL"
     echo "   $GREEN""1.$NORMAL Review changes:  $CYAN""git diff --cached$NORMAL"
@@ -251,16 +252,17 @@ function git-merge-clean --description "Merge dev to main, excluding sensitive f
     # Calculate time taken
     set -l merge_end_time (date +%s)
     set -l duration (math $merge_end_time - $merge_start_time)
-    echo "$CYAN⏱️  Merge prepared in $duration seconds$NORMAL"
+    echo "$CYAN⏱️  GAIT merge prepared in $duration seconds$NORMAL"
 end
 
 # ═══════════════════════════════════════════════════════════════════════════════════════
 # INITIALIZATION & SETUP
 # ═══════════════════════════════════════════════════════════════════════════════════════
 
-function git-ai-init --description "Initialize AI-friendly git workflow"
+function gait-init --description "Initialize GAIT workflow"
     echo "$BOLD$MAGENTA╔═══════════════════════════════════════════════════════════════╗$NORMAL"
-    echo "$BOLD$MAGENTA║              GIT AI WORKFLOW INITIALIZATION                  ║$NORMAL"
+    echo "$BOLD$MAGENTA║                    GAIT INITIALIZATION                       ║$NORMAL"
+    echo "$BOLD$MAGENTA║           Git's AI-Integrated Transparency                   ║$NORMAL"
     echo "$BOLD$MAGENTA╚═══════════════════════════════════════════════════════════════╝$NORMAL"
     echo ""
     
@@ -277,7 +279,7 @@ function git-ai-init --description "Initialize AI-friendly git workflow"
         end
     end
     
-    echo "$CYAN🔧 Setting up AI-friendly workflow...$NORMAL"
+    echo "$CYAN🔧 Setting up GAIT workflow...$NORMAL"
     echo ""
     
     # Step 1: Create branches
@@ -315,7 +317,7 @@ function git-ai-init --description "Initialize AI-friendly git workflow"
     if test -f .gitignore
         echo "   $YELLOW⚠️$NORMAL Found .gitignore in repository"
         echo ""
-        echo "   The AI workflow works best WITHOUT .gitignore in dev branch"
+        echo "   GAIT works best WITHOUT .gitignore in dev branch"
         echo "   (This allows AI tools to see all files for context)"
         echo ""
         read -P "   Remove .gitignore from dev branch? [y/N]: " confirm
@@ -333,10 +335,10 @@ function git-ai-init --description "Initialize AI-friendly git workflow"
     
     # Step 3: Create exclude patterns file
     echo ""
-    echo "3️⃣  Creating exclude patterns..."
+    echo "3️⃣  Creating GAIT exclude patterns..."
     
-    if not test -f .git-ai-exclude
-        echo "# Git AI Workflow - Custom Exclude Patterns
+    if not test -f .gait-exclude
+        echo "# GAIT - Custom Exclude Patterns
 # These patterns will be excluded when merging dev → main
 # One pattern per line, uses git's pattern matching
 # Lines starting with # are comments
@@ -346,28 +348,28 @@ function git-ai-init --description "Initialize AI-friendly git workflow"
 #deployment/secrets/
 
 # Add your custom patterns below:
-" > .git-ai-exclude
-        echo "   $GREEN✓$NORMAL Created .git-ai-exclude"
+" > .gait-exclude
+        echo "   $GREEN✓$NORMAL Created .gait-exclude"
     else
-        echo "   $GREEN✓$NORMAL .git-ai-exclude exists"
+        echo "   $GREEN✓$NORMAL .gait-exclude exists"
     end
     
     # Step 4: Set up git hooks
     echo ""
-    echo "4️⃣  Installing safety hooks..."
+    echo "4️⃣  Installing GAIT safety hooks..."
     
     # Create pre-push hook to prevent pushing dev
     set -l hook_file .git/hooks/pre-push
     echo '#!/bin/sh
-# Git AI Workflow - Prevent pushing dev branch
+# GAIT - Prevent pushing dev branch
 
 branch=$(git rev-parse --abbrev-ref HEAD)
 if [ "$branch" = "dev" ]; then
-    echo "❌ Cannot push dev branch to remote!"
+    echo "❌ GAIT: Cannot push dev branch to remote!"
     echo "   The dev branch contains unfiltered files."
     echo ""
     echo "   To push your changes:"
-    echo "   1. Run: git-merge-clean"
+    echo "   1. Run: gait-merge"
     echo "   2. Commit the merge"
     echo "   3. Push main branch"
     exit 1
@@ -398,7 +400,7 @@ fi' > $hook_file
             mv .gitignore.main .gitignore
             echo "   $GREEN✓$NORMAL Restored .gitignore in main"
         else
-            echo "# AI Workflow - Main Branch Gitignore
+            echo "# GAIT - Main Branch Gitignore
 # This file exists only in main branch
 # Dev branch has no .gitignore for full AI visibility
 
@@ -469,7 +471,7 @@ serena.json
         end
         
         git add .gitignore
-        git commit -m "Add .gitignore for main branch" --quiet
+        git commit -m "Add .gitignore for main branch (GAIT)" --quiet
     end
     
     # Return to dev
@@ -477,21 +479,21 @@ serena.json
     
     # Final summary
     echo ""
-    echo "$BOLD$GREEN✅ AI Workflow Initialized Successfully!$NORMAL"
+    echo "$BOLD$GREEN✅ GAIT Workflow Initialized Successfully!$NORMAL"
     echo ""
-    echo "$BOLD$CYAN📚 How to use:$NORMAL"
+    echo "$BOLD$CYAN📚 How to use GAIT:$NORMAL"
     echo ""
     echo "  $BOLD""Daily workflow:$NORMAL"
     echo "  1. Always work in $CYAN""dev$NORMAL branch (no .gitignore)"
     echo "  2. Commit everything, including secrets and local files"
-    echo "  3. Run $CYAN""git-merge-clean$NORMAL to merge to main"
+    echo "  3. Run $CYAN""gait-merge$NORMAL to merge to main"
     echo "  4. Push $CYAN""main$NORMAL to GitHub (clean, no secrets)"
     echo ""
     echo "  $BOLD""Commands:$NORMAL"
-    echo "  • $CYAN""git-merge-clean$NORMAL    - Merge dev→main (filters secrets)"
-    echo "  • $CYAN""git-merge-preview$NORMAL  - Preview what will be excluded"
-    echo "  • $CYAN""git-scan-secrets$NORMAL   - Scan for leaked secrets"
-    echo "  • $CYAN""git-ai-status$NORMAL      - Show workflow status"
+    echo "  • $CYAN""gait-merge$NORMAL      - Merge dev→main (filters secrets)"
+    echo "  • $CYAN""gait-preview$NORMAL    - Preview what will be excluded"
+    echo "  • $CYAN""gait-scan$NORMAL       - Scan for leaked secrets"
+    echo "  • $CYAN""gait-status$NORMAL     - Show workflow status"
     echo ""
     echo "  $BOLD""Current branch:$NORMAL $GREEN""dev$NORMAL (ready for work!)"
     echo ""
@@ -501,14 +503,14 @@ end
 # UTILITY FUNCTIONS
 # ═══════════════════════════════════════════════════════════════════════════════════════
 
-function git-merge-preview --description "Preview what would be excluded in merge"
-    echo "$BOLD$YELLOW🔍 Files that would be excluded from main:$NORMAL"
+function gait-preview --description "Preview what GAIT would exclude in merge"
+    echo "$BOLD$YELLOW🔍 GAIT: Files that would be excluded from main:$NORMAL"
     echo ""
     
     # Load patterns
-    set -l all_patterns $GIT_AI_EXCLUDE_PATTERNS
-    if test -f .git-ai-exclude
-        set -l custom (cat .git-ai-exclude | grep -v '^#' | grep -v '^[[:space:]]*$')
+    set -l all_patterns $GAIT_EXCLUDE_PATTERNS
+    if test -f .gait-exclude
+        set -l custom (cat .gait-exclude | grep -v '^#' | grep -v '^[[:space:]]*$')
         set all_patterns $all_patterns $custom
     end
     
@@ -545,8 +547,8 @@ function git-merge-preview --description "Preview what would be excluded in merg
     end
 end
 
-function git-scan-secrets --description "Scan for potential secrets in repository"
-    echo "$BOLD$RED🔍 Scanning for potential secrets...$NORMAL"
+function gait-scan --description "GAIT scan for potential secrets"
+    echo "$BOLD$RED🔍 GAIT Security Scan...$NORMAL"
     echo ""
     
     set -l branch (git branch --show-current)
@@ -621,9 +623,10 @@ function git-scan-secrets --description "Scan for potential secrets in repositor
     end
 end
 
-function git-ai-status --description "Show AI workflow status"
+function gait-status --description "Show GAIT workflow status"
     echo "$BOLD$CYAN╔═══════════════════════════════════════════════════════════════╗$NORMAL"
-    echo "$BOLD$CYAN║                  GIT AI WORKFLOW STATUS                      ║$NORMAL"
+    echo "$BOLD$CYAN║                      GAIT STATUS                             ║$NORMAL"
+    echo "$BOLD$CYAN║           Git's AI-Integrated Transparency                   ║$NORMAL"
     echo "$BOLD$CYAN╚═══════════════════════════════════════════════════════════════╝$NORMAL"
     echo ""
     
@@ -682,11 +685,11 @@ function git-ai-status --description "Show AI workflow status"
     echo ""
     echo "$BOLD""Configuration:$NORMAL"
     
-    if test -f .git-ai-exclude
-        set -l custom_count (cat .git-ai-exclude | grep -v '^#' | grep -v '^[[:space:]]*$' | wc -l | string trim)
-        echo "  $GREEN✓$NORMAL .git-ai-exclude ($custom_count custom patterns)"
+    if test -f .gait-exclude
+        set -l custom_count (cat .gait-exclude | grep -v '^#' | grep -v '^[[:space:]]*$' | wc -l | string trim)
+        echo "  $GREEN✓$NORMAL .gait-exclude ($custom_count custom patterns)"
     else
-        echo "  $YELLOW-$NORMAL No .git-ai-exclude file"
+        echo "  $YELLOW-$NORMAL No .gait-exclude file"
     end
     
     # Check hooks
@@ -700,9 +703,9 @@ function git-ai-status --description "Show AI workflow status"
     echo ""
     echo "$BOLD""Exclusions:$NORMAL"
     
-    set -l all_patterns $GIT_AI_EXCLUDE_PATTERNS
-    if test -f .git-ai-exclude
-        set -l custom (cat .git-ai-exclude | grep -v '^#' | grep -v '^[[:space:]]*$')
+    set -l all_patterns $GAIT_EXCLUDE_PATTERNS
+    if test -f .gait-exclude
+        set -l custom (cat .gait-exclude | grep -v '^#' | grep -v '^[[:space:]]*$')
         set all_patterns $all_patterns $custom
     end
     
@@ -748,45 +751,34 @@ function git-ai-status --description "Show AI workflow status"
     echo ""
 end
 
-function git-ai-help --description "Show Git AI Workflow help"
+function gait-help --description "Show GAIT help"
     echo "$BOLD$MAGENTA╔═══════════════════════════════════════════════════════════════╗$NORMAL"
-    echo "$BOLD$MAGENTA║                  GIT AI WORKFLOW HELP                        ║$NORMAL"
+    echo "$BOLD$MAGENTA║                       GAIT HELP                              ║$NORMAL"
+    echo "$BOLD$MAGENTA║           Git's AI-Integrated Transparency                   ║$NORMAL"
     echo "$BOLD$MAGENTA╚═══════════════════════════════════════════════════════════════╝$NORMAL"
     echo ""
     echo "$BOLD$CYAN""Core Commands:$NORMAL"
-    echo "  $GREEN""git-ai-init$NORMAL        Initialize workflow in current repo"
-    echo "  $GREEN""git-merge-clean$NORMAL    Merge dev→main with secret filtering"
-    echo "  $GREEN""git-merge-preview$NORMAL  Preview what would be excluded"
+    echo "  $GREEN""gait-init$NORMAL        Initialize GAIT workflow"
+    echo "  $GREEN""gait-merge$NORMAL       Merge dev→main with filtering"
+    echo "  $GREEN""gait-preview$NORMAL     Preview what will be excluded"
     echo ""
     echo "$BOLD$CYAN""Utility Commands:$NORMAL"
-    echo "  $GREEN""git-scan-secrets$NORMAL   Scan repository for potential secrets"
-    echo "  $GREEN""git-ai-status$NORMAL      Show workflow status and health"
-    echo "  $GREEN""git-ai-help$NORMAL        Show this help message"
-    echo ""
-    echo "$BOLD$CYAN""Aliases:$NORMAL"
-    echo "  $GREEN""gmc$NORMAL = git-merge-clean"
-    echo "  $GREEN""gmp$NORMAL = git-merge-preview"
+    echo "  $GREEN""gait-scan$NORMAL        Scan for potential secrets"
+    echo "  $GREEN""gait-status$NORMAL      Show workflow status"
+    echo "  $GREEN""gait-help$NORMAL        Show this help message"
     echo ""
     echo "$BOLD$CYAN""Workflow:$NORMAL"
     echo "  1. Work in $YELLOW""dev$NORMAL branch (no .gitignore)"
     echo "  2. Commit everything, including secrets"
-    echo "  3. Run $YELLOW""git-merge-clean$NORMAL to merge to main"
+    echo "  3. Run $YELLOW""gait-merge$NORMAL to merge to main"
     echo "  4. Push $YELLOW""main$NORMAL to remote (filtered)"
     echo ""
     echo "$BOLD$CYAN""Files:$NORMAL"
-    echo "  $YELLOW"".git-ai-exclude$NORMAL  Custom patterns to exclude"
-    echo "  $YELLOW"".gitignore$NORMAL       Only in main branch"
+    echo "  $YELLOW"".gait-exclude$NORMAL   Custom patterns to exclude"
+    echo "  $YELLOW"".gitignore$NORMAL      Only in main branch"
     echo ""
-    echo "$BOLD""More info:$NORMAL https://github.com/yourusername/git-ai-workflow"
+    echo "$BOLD""More info:$NORMAL https://github.com/yourusername/GAIT"
 end
-
-# ═══════════════════════════════════════════════════════════════════════════════════════
-# ALIASES
-# ═══════════════════════════════════════════════════════════════════════════════════════
-
-alias gmc="git-merge-clean"
-alias gmp="git-merge-preview"
-alias gai="git-ai-status"
 
 # ═══════════════════════════════════════════════════════════════════════════════════════
 # STARTUP
@@ -795,6 +787,6 @@ alias gai="git-ai-status"
 # Only show hint if in a git repo with dev branch
 if git rev-parse --git-dir >/dev/null 2>&1
     if test (git branch --show-current) = "dev"
-        # Silent load - workflow is available
+        # Silent load - GAIT is available
     end
 end

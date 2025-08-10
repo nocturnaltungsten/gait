@@ -1,7 +1,8 @@
 #!/usr/bin/env fish
-# Install script for Git AI Workflow (Fish shell)
+# GAIT Installer for Fish Shell
 
-echo "🚀 Installing Git AI Workflow for Fish..."
+echo "🚀 Installing GAIT - Git's AI-Integrated Transparency"
+echo ""
 
 # Check if fish config directory exists
 if not test -d ~/.config/fish
@@ -10,28 +11,32 @@ if not test -d ~/.config/fish
     exit 1
 end
 
-# Copy the workflow file
-echo "📦 Installing git-ai-workflow.fish..."
-cp git-ai-workflow.fish ~/.config/fish/
+# Copy GAIT to fish config
+echo "📦 Installing GAIT..."
+cp gait.fish ~/.config/fish/gait.fish
 
-# Check if already sourced in config.fish
-if grep -q "git-ai-workflow.fish" ~/.config/fish/config.fish
-    echo "✅ Already configured in config.fish"
+# Check if already sourced
+if grep -q "source.*gait.fish" ~/.config/fish/config.fish
+    echo "✅ GAIT already configured in config.fish"
 else
     echo "📝 Adding to config.fish..."
     echo "" >> ~/.config/fish/config.fish
-    echo "# Git AI Workflow - No .gitignore development" >> ~/.config/fish/config.fish
-    echo "source ~/.config/fish/git-ai-workflow.fish" >> ~/.config/fish/config.fish
-    echo "✅ Added to config.fish"
+    echo "# GAIT - Git's AI-Integrated Transparency" >> ~/.config/fish/config.fish
+    echo "source ~/.config/fish/gait.fish" >> ~/.config/fish/config.fish
+    echo "✅ Added GAIT to config.fish"
 end
 
 echo ""
-echo "✨ Installation complete!"
+echo "✨ GAIT Installation Complete!"
 echo ""
 echo "🎯 Next steps:"
 echo "1. Restart your shell: exec fish"
 echo "2. Navigate to a project: cd your-project"
-echo "3. Initialize workflow: git-ai-init"
+echo "3. Initialize GAIT: gait-init"
 echo "4. Start developing with full AI visibility!"
 echo ""
-echo "📚 For help: git-ai-help"
+echo "📚 Commands:"
+echo "   • gait-init    - Initialize GAIT workflow"
+echo "   • gait-merge   - Merge dev→main (filtered)"
+echo "   • gait-status  - Show workflow status"
+echo "   • gait-help    - Show all commands"

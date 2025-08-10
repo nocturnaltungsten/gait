@@ -1,32 +1,35 @@
-# Git AI Workflow - The No-Gitignore Development Pattern 🧠
+# GAIT - Git gate for AI dev 🧠🚪
 
-A radical git workflow designed for AI-assisted development that gives AI tools complete visibility while maintaining security.
+> Because your AI should see everything, but GitHub shouldn't see your secrets
+
+A git workflow that keeps your secrets while giving AI tools complete transparency. 
 
 ## 🤔 The Problem
 
-When working with AI coding assistants (Cursor, Aider, Serena, etc.), they need to see your ENTIRE codebase to be effective - including:
+When working with AI coding assistants (Cursor, Aider, Serena, Claude, etc.), they need to see your ENTIRE codebase to be effective - including:
 - Environment variables
 - Config files  
 - Local development scripts
 - Test data
 - Database schemas
-- API keys during development
 
-But we also need to keep secrets OUT of our git repositories.
+But we also need to keep secrets OUT of our remote repos.
 
 Traditional solution: Complex `.gitignore` files that hide important context from AI tools.
 
-## 💡 The Solution
+## 💡 The GAIT Solution
 
 **Two branches, two purposes:**
-- `dev` branch: NO .gitignore - AI sees everything
-- `main` branch: Filtered during merge - secrets never leave your machine
+- `dev` branch: local only, NO .gitignore - AI sees everything
+- `main` (or some other /feature) branch: Filtered during merge - secrets never leave your machine
 
 ```mermaid
 graph LR
-    A[dev branch<br/>no .gitignore] -->|git-merge-clean| B[main branch<br/>filtered & clean]
+    A[dev branch<br/>no .gitignore] -->|gait-merge| B[main branch<br/>filtered & clean]
     B --> C[GitHub<br/>no secrets]
     A -.->|AI tools see everything| D[Maximum Context]
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style B fill:#9f9,stroke:#333,stroke-width:2px
 ```
 
 ## 🚀 Quick Start
@@ -35,12 +38,12 @@ graph LR
 
 1. **For Fish shell users:**
 ```bash
-# Download the workflow file
-curl -o ~/.config/fish/git-ai-workflow.fish \
-  https://raw.githubusercontent.com/yourusername/git-ai-workflow/main/git-ai-workflow.fish
+# Download GAIT
+curl -o ~/.config/fish/gait.fish \
+  https://raw.githubusercontent.com/nocturnaltungsten/GAIT/main/gait.fish
 
 # Add to your config.fish
-echo "source ~/.config/fish/git-ai-workflow.fish" >> ~/.config/fish/config.fish
+echo "source ~/.config/fish/gait.fish" >> ~/.config/fish/config.fish
 
 # Reload shell
 exec fish
@@ -49,7 +52,7 @@ exec fish
 2. **Initialize in your repo:**
 ```bash
 cd your-project
-git-ai-init
+gait-init
 ```
 
 3. **Start working:**
@@ -59,8 +62,8 @@ git checkout dev
 git add .
 git commit -m "Add database config and API keys"
 
-# Merge to main - automatically filters secrets
-git-merge-clean
+# Merge to main - GAIT filters secrets automatically
+gait-merge
 git commit -m "Update features (filtered)"
 
 # Push clean code to GitHub
@@ -71,24 +74,20 @@ git push origin main
 
 | Command | Description |
 |---------|-------------|
-| `git-ai-init` | Initialize the workflow in current repo |
-| `git-merge-clean` | Merge dev→main with automatic filtering |
-| `git-merge-preview` | Preview what will be excluded |
-| `git-scan-secrets` | Scan for potential secrets |
-| `git-ai-status` | Show workflow status |
-| `git-ai-help` | Show help |
-
-### Aliases
-- `gmc` → `git-merge-clean`
-- `gmp` → `git-merge-preview`
+| `gait-init` | Initialize GAIT workflow in current repo |
+| `gait-merge` | Merge dev→main with automatic filtering |
+| `gait-preview` | Preview what will be excluded |
+| `gait-scan` | Scan for potential secrets |
+| `gait-status` | Show workflow status |
+| `gait-help` | Show help |
 
 ## 🔒 What Gets Filtered?
 
-By default, these patterns are excluded from main:
-- `.env*`, `*.env`
-- `local-dev/`, `*.local`
-- `secret*`, `*_SECRET*`
-- `*.key`, `*.pem`, `*.cert`
+GAIT acts as a gate, filtering these patterns by default:
+- `.env*`, `*.env` - Environment variables
+- `local-dev/`, `*.local` - Local development files
+- `secret*`, `*_SECRET*` - Obviously secret stuff
+- `*.key`, `*.pem`, `*.cert` - Certificates and keys
 - Database files (`*.sqlite`, `*.db`)
 - Cache directories (`__pycache__/`, `node_modules/`)
 - Virtual environments (`.venv/`, `venv/`)
@@ -96,25 +95,26 @@ By default, these patterns are excluded from main:
 
 ### Custom Exclusions
 
-Add your own patterns to `.git-ai-exclude`:
+Add your own patterns to `.gait-exclude`:
 ```bash
-# .git-ai-exclude
+# .gait-exclude
 config/production.yml
 deployment/secrets/
 *.private
+my-secret-stuff/
 ```
 
-## 🎯 Why This Works
+## 🎯 Why GAIT Works
 
-1. **AI gets full context**: No more "I can't see that file" errors
+1. **AI gets full context**: No more "I can't see that file" errors, or worse (and more likely), model assuming it CAN see everything when it can't.
 2. **Secrets stay local**: Filtering happens at merge time, not commit time
 3. **Simple workflow**: Just two branches, one command
 4. **No accidents**: Pre-push hook prevents pushing dev branch
 5. **Version control everything**: Even your local scripts and test data
 
-## 🛡️ Safety Features
+## 🛡️ GAIT Safety Features
 
-- ✅ Pre-push hook prevents accidentally pushing dev branch
+- ✅ Pre-push hook acts as a gate preventing dev branch pushes
 - ✅ Merge process shows all excluded files for review
 - ✅ Scans for potential secrets before merge
 - ✅ Requires clean working tree before merge
@@ -128,41 +128,61 @@ git checkout dev
 echo "OPENAI_KEY=sk-abc123" > .env
 echo "DB_PASSWORD=supersecret" >> .env
 
-# AI assistant can now see your .env file and help configure the app properly
+# AI assistant can now see your .env file and help configure the app
 # Work with Cursor/Aider/Serena - they see EVERYTHING
 
 git add .
 git commit -m "Add OpenAI integration with API keys"
 
 # Evening: Ready to push to GitHub
-git-merge-clean
+gait-merge
 
-# Output:
-# 📊 Merge Statistics:
+# GAIT Output:
+# 📊 GAIT Merge Statistics:
 #    • Total files from dev: 47
 #    • Files excluded: 3
 #    • Files to commit: 44
 # 
-# 🚫 Excluded:
+# 🚫 GAIT filtering:
 #    ✗ .env (1 file)
 #    ✗ local-dev/ (2 files)
 #
-# ✅ Ready to commit to main
+# ✅ GAIT merge ready
 
 git commit -m "Add OpenAI integration"
 git push origin main  # Clean! No secrets!
 ```
 
+## 🏗️ Project Structure
+
+With GAIT, your project structure looks like:
+```
+your-project/
+├── .gait-exclude      # Custom exclude patterns
+├── .git/
+│   └── hooks/
+│       └── pre-push   # GAIT protection hook
+├── dev branch:
+│   ├── .env           # ✅ Tracked (AI sees it)
+│   ├── secrets/       # ✅ Tracked (AI sees it)
+│   └── [no .gitignore]
+└── main branch:
+    ├── .gitignore     # ✅ Present (for GitHub)
+    └── [no secrets]   # 🔒 Filtered by GAIT
+```
+
 ## 🤝 Contributing
 
-This workflow is MIT licensed - steal it, modify it, make it yours!
+GAIT is MIT licensed - steal it, modify it, make it yours!
 
 ### Ideas for improvement:
 - [ ] Bash/Zsh versions
-- [ ] Git hooks installer
+- [ ] VS Code extension
 - [ ] Secret scanner integration
 - [ ] Auto-commit message generation
 - [ ] GitHub Action for verification
+- [ ] Support for multiple AI/local branches, multiple remote branche... (Move past hardcoded branch names)
+- [ ] More sophisticated implementation for secret detection (again, something other than hardcoding everything)
 
 ## ⚠️ Warnings
 
@@ -170,16 +190,6 @@ This workflow is MIT licensed - steal it, modify it, make it yours!
 2. **ALWAYS** review the merge before committing
 3. **BACKUP** your local dev branch (it has everything!)
 
-## 📝 License
-
-MIT - Because good ideas should be free.
-
-## 🙏 Credits
-
-Created by developers who were tired of explaining to AI why it can't see the config files.
-
-Special thanks to Serena, Cursor, and all the AI assistants who need to see our messy development files to actually help us.
-
 ---
 
-*"In dev we trust, in main we push"* - Ancient DevOps Proverb
+*"Your secrets shall not pass"* - GAIT, probably

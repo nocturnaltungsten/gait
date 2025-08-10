@@ -1,0 +1,25 @@
+# Example GAIT Exclude Patterns
+# Copy this to your project root and customize
+
+# Project-specific secrets
+config/production.yml
+deployment/secrets/
+infrastructure/terraform.tfvars
+
+# Client data
+client-data/
+customer-exports/
+
+# Personal notes
+my-notes/
+personal/
+diary.md
+
+# Large generated files
+dist/
+build/
+*.min.js
+*.min.css
+
+# Custom patterns for your project
+# Add them below:
