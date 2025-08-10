@@ -24,3 +24,21 @@ TODO.md
 # Backup files
 *.backup
 *.bak
+*.BROKEN
+
+# TEST FILES - NEVER COMMIT THESE
+secrets.json
+*.db
+*.test
+local-dev/
+tshirt-inventory.db
+test.test
+
+# Temporary fix scripts
+gait-debug.fish
+gait-fixed.fish
+quickfix.fish
+emergency-*.sh
+install-fix.sh
+check-status.sh
+test-gait.fish
