@@ -40,7 +40,7 @@ graph LR
 ```bash
 # Download GAIT
 curl -o ~/.config/fish/gait.fish \
-  https://raw.githubusercontent.com/nocturnaltungsten/GAIT/main/gait.fish
+  https://raw.githubusercontent.com/nocturnaltungsten/gait/main/gait.fish
 
 # Add to your config.fish
 echo "source ~/.config/fish/gait.fish" >> ~/.config/fish/config.fish
