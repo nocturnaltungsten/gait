@@ -1,0 +1,11 @@
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+*~
+
+# This project doesn't need much in .gitignore
+# since it's about NOT using .gitignore :)
