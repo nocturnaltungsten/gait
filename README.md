@@ -1,3 +1,9 @@
+# ⚠️ CRITICAL UPDATE - December 2024 ⚠️
+
+**If you installed GAIT before December 14, 2024, UPDATE IMMEDIATELY. The initial version had critical bugs that would expose ALL your secrets to GitHub. See [Release Notes](https://github.com/nocturnaltungsten/gait/releases) for details.**
+
+---
+
 # GAIT - Git gate for AI dev 🧠🚪
 
 > Because your AI should see everything, but GitHub shouldn't see your secrets
